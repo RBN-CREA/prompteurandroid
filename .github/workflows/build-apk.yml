@@ -19,11 +19,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 🐦 Configurer Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          cache: true
+      - name: 🐦 Installer Flutter (Mode direct)
+        run: |
+          git clone https://github.com/flutter/flutter.git --depth 1 -b stable _flutter
+          echo "$PWD/_flutter/bin" >> $GITHUB_PATH
+          flutter doctor
 
       - name: 📦 Installer les dépendances
         run: flutter pub get
